@@ -11,11 +11,13 @@ Next.js hotel dashboard with MySQL-backed staff authentication.
 
 1. Create a database named `hotel` in phpMyAdmin.
 2. Import [`database/schema.sql`](./database/schema.sql) in phpMyAdmin. It creates the staff, role, room, guest, check-in, transaction, payment-setting, activity-log, and migration tables, plus a live daily transaction-report view. It also inserts the Admin, Manager, and Resepsionis roles.
-3. Copy `.env.example` to `.env.local` and set your MySQL account details. Generate `AUTH_SECRET` with:
+3. Copy `.env.example` to `.env.local` and set either `DATABASE_URL` for hosted MySQL or the `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` settings for local MySQL. Keep credentials only in `.env.local`; never commit them. Generate `AUTH_SECRET` with:
 
    ```powershell
    node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
    ```
+
+   For Railway, import [`database/schema.sql`](./database/schema.sql) into the target database before starting the app. Switching the connection does not copy data from the local database; migrate/export local records separately if needed.
 
 4. Install dependencies and provision accounts from an interactive terminal. The password prompt is hidden:
 
