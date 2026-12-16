@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Huss Huss Huss Hotel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="w top">
+        <div class="logo">
+          <span class="logo-mark" aria-hidden="true">▰</span>
+          <span class="brand-copy">Huss Huss Huss Hotel<small>Menginap dengan nyaman, perjalanan semakin menyenangkan</small></span>
+        </div>
+        <div id="tabs">
+          <button data-t="kamar"><span aria-hidden="true">▰</span> Kamar</button>
+          <button data-t="stay"><span aria-hidden="true">♟</span> Tamu Menginap</button>
+          <button data-t="cepat"><span aria-hidden="true">▤</span> Kasir Cepat</button>
+          <button data-t="riwayat"><span aria-hidden="true">◷</span> Riwayat</button>
+          <button data-t="set"><span aria-hidden="true">⚙</span> Pengaturan</button>
+        </div>
+        <div id="rev"></div>
+      </div>
+    </header>
+    <div class="w">
+      <section id="sb" class="hero">
+        <div class="hero-copy">
+          <p>Selamat Datang di</p>
+          <h1>Huss Huss Huss Hotel</h1>
+          <div class="hero-description">Tempat menginap terbaik dengan pelayanan profesional<br class="desktop-break" /> dan fasilitas lengkap untuk Anda.</div>
+          <input id="q" type="search" autocomplete="off" aria-label="Cari kamar" />
+        </div>
+        <div class="hero-points" aria-label="Keunggulan hotel">
+          <span><b aria-hidden="true">▰</b> Kamar Nyaman</span>
+          <span><b aria-hidden="true">✓</b> Pelayanan Terbaik</span>
+          <span><b aria-hidden="true">◆</b> Harga Terjangkau</span>
+          <span><b aria-hidden="true">★</b> Lokasi Strategis</span>
+        </div>
+      </section>
+      <section id="perks" aria-label="Keunggulan layanan">
+        <span>▣ <b>Check-in Mudah &amp; Cepat</b></span>
+        <span>◉ <b>Layanan 24 Jam</b></span>
+        <span>♥ <b>Kepuasan Pelanggan Prioritas</b></span>
+      </section>
+      <p id="db-status" class="db-status" role="status" aria-live="polite">Menghubungkan ke database hotel…</p>
+      <main id="main"></main>
+    </div>
+    <div id="ov" hidden><div id="md"></div></div>
+    <script>
+      (function () {
+        var $ = function (s) {
+          return document.querySelector(s);
+        };
+        var R = function (n) {
+          return "Rp" + Math.round(n).toLocaleString("id-ID");
+        };
+        var esc = function (s) {
+          return String(s).replace(/[&<>"]/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+          });
+        };
+        var dt = function (t) {
+          return new Date(t).toLocaleString("id-ID", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+        };
+        var ITEMS = [
+          ["Sarapan", 75000],
+          ["Laundry", 50000],
+          ["Minibar", 35000],
+          ["Spa 60 menit", 250000],
+          ["Antar-jemput", 150000],
+          ["Extra bed", 100000],
+          ["Nasi goreng", 55000],
+          ["Kopi", 25000],
+          ["Jus segar", 30000],
+          ["Air mineral", 10000],
+        ];
+        var ST = { free: "Kosong", busy: "Terisi", clean: "Dibersihkan" };
+        function init() {
+          var T = {
+            S: ["Standard", 450000],
+            D: ["Deluxe", 650000],
+            U: ["Suite", 1200000],
+            V: ["Villa", 2500000],
+          };
+          return {
+            seq: 1,
+            tx: [],
+            rooms: [
+              ["101", "S"],
+              ["102", "S"],
+              ["103", "S"],
+              ["104", "S"],
+              ["201", "D"],
+              ["202", "D"],
+              ["203", "D"],
+              ["204", "D"],
+              ["301", "U"],
+              ["302", "U"],
+              ["V1", "V"],
+              ["V2", "V"],
+            ].map(function (x) {
+              return { id: x[0], t: T[x[1]][0], p: T[x[1]][1], s: "free", st: null };
+            }),
+          };
+        }
+        var S = null,
+          stateRevision = null,
+          stateReady = false,
+          syncBlocked = false,
+          saveQueue = Promise.resolve();
+        function setDbStatus(message, isError) {
+          var status = $("#db-status");
+          status.textContent = message;
+          status.hidden = !message;
+          status.classList.toggle("error", !!isError);
+        }
+        function readLegacyState() {
+          var saved = localStorage.getItem("mr-kasir");
+          return saved ? JSON.parse(saved) : null;
+        }
+        function clearLegacyState() {
+          try {
+            localStorage.removeItem("mr-kasir");
+          } catch (error) {
+            console.warn("Data lama tetap tersimpan di browser setelah berhasil dimuat dari database.", error);
+          }
+        }
+        async function requestState(method, payload) {
+          var response = await fetch("/api/hotel/state", {
+            method: method,
+            cache: "no-store",
+            credentials: "same-origin",
+            headers: method === "PUT" ? { "Content-Type": "application/json" } : {},
+            body: method === "PUT" ? JSON.stringify(payload) : undefined,
+          });
+          return { response: response, result: await response.json() };
+        }
+        async function bootstrap() {
+          setDbStatus("Memuat data hotel dari database…", false);
+          try {
+            var loaded = await requestState("GET");
+            if (!loaded.response.ok) {
+              throw new Error(loaded.result.error || "Data hotel gagal dimuat.");
+            }
+            if (loaded.result.state) {
+              S = loaded.result.state;
+              stateRevision = loaded.result.revision;
+              clearLegacyState();
+            } else {
+              S = readLegacyState() || init();
+              cfg();
+              var saved = await requestState("PUT", { revision: 0, state: S });
+              if (saved.response.status === 409) {
+                loaded = await requestState("GET");
+                if (!loaded.response.ok || !loaded.result.state) {
+                  throw new Error(loaded.result.error || "Data hotel gagal dimuat.");
+                }
+                S = loaded.result.state;
+                stateRevision = loaded.result.revision;
+              } else if (!saved.response.ok) {
+                throw new Error(saved.result.error || "Data lama gagal dipindahkan ke database.");
+              } else {
+                stateRevision = saved.result.revision;
+              }
+              clearLegacyState();
+            }
+            cfg();
+            stateReady = true;
+            setDbStatus("", false);
+            render();
+          } catch (error) {
+            console.error("Could not initialize hotel dashboard data.", error);
+            setDbStatus(
+              error.message || "Data hotel gagal dimuat. Periksa koneksi MySQL lalu muat ulang.",
+              true,
+            );
+          }
+        }
+        function cfg() {
+          if (!S.cfg)
+            S.cfg = {
+              qris: "",
+              banks: [{ b: "BCA", no: "1234567890", an: "huss huss huss hotel" }],
+            };
+          return S.cfg;
+        }
+        var save = function () {
+          var snapshot = JSON.parse(JSON.stringify(S));
+          saveQueue = saveQueue.then(async function () {
+            if (syncBlocked) return;
+            setDbStatus("Menyimpan perubahan ke database…", false);
+            try {
+              var saved = await requestState("PUT", {
+                revision: stateRevision,
+                state: snapshot,
+              });
+              if (!saved.response.ok) {
+                syncBlocked = true;
+                setDbStatus(
+                  saved.result.error || "Perubahan gagal disimpan. Muat ulang dashboard.",
+                  true,
+                );
+                return;
+              }
+              stateRevision = saved.result.revision;
+              setDbStatus("", false);
+              clearLegacyState();
+            } catch (error) {
+              console.error("Could not save hotel dashboard data.", error);
+              syncBlocked = true;
+              setDbStatus("Koneksi database gagal. Perubahan belum tersimpan.", true);
+            }
+          });
+          return saveQueue;
+        };
+        var tab = "kamar",
+          roomFilter = "Semua",
+          roomLayout = "grid",
+          cart = {},
+          P = null,
+          sure = false;
+        function calc(ls) {
+          var sub = 0;
+          ls.forEach(function (l) {
+            sub += l.q * l.p;
+          });
+          var sv = Math.round(sub * 0.1),
+            tx = Math.round((sub + sv) * 0.11);
+          return { sub: sub, sv: sv, tx: tx, total: sub + sv + tx };
+        }
+        function stLines(r) {
+          var a = r.st.paidNo ? [] : [{ n: "Kamar " + r.t + " " + r.id, q: r.st.n, p: r.p }];
+          return a.concat(r.st.ch);
+        }
+        function room(id) {
+          return S.rooms.filter(function (x) {
+            return x.id === id;
+          })[0];
+        }
+        var Q = function () {
+          return ($("#q").value || "").trim().toLowerCase();
+        };
+        var has = function (s) {
+          return !Q() || String(s).toLowerCase().indexOf(Q()) > -1;
+        };
+        function vRooms() {
+          var c = { free: 0, busy: 0, clean: 0 };
+          S.rooms.forEach(function (r) {
+            c[r.s]++;
+          });
+          var roomPhotos = [
+            "photo-1611892440504-42a792e24d32",
+            "photo-1566665797739-1674de7a421a",
+            "photo-1618773928121-c32242e63f39",
+            "photo-1616486338812-3dadae4b4ace",
+            "photo-1590490360182-c33d57733427",
+            "photo-1601918774946-25832a4be0d6",
+            "photo-1596394516093-501ba68a0ba6",
+            "photo-1578683010236-d716f9a3f461",
+            "photo-1595576508898-0ad5c879a061",
+            "photo-1582719508461-905c673771fd",
+            "photo-1566073771259-6a8506099945",
+            "photo-1571896349842-33c89424de2d",
+          ];
+          var types = ["Semua", "Standard", "Deluxe", "Suite", "Villa"];
+          return (
+            '<div class="sum"><span><i aria-hidden="true">▰</i><small>Kosong</small><b>' +
+            c.free +
+            "</b></span><span><i aria-hidden=\"true\">▰</i><small>Terisi</small><b>" +
+            c.busy +
+            "</b></span><span><i aria-hidden=\"true\">✣</i><small>Dibersihkan</small><b>" +
+            c.clean +
+            '</b></span><div class="room-filters">' +
+            types
+              .map(function (type) {
+                return '<button class="' + (roomFilter === type ? "on" : "") + '" data-a="filter" data-filter="' + type + '">' +
+                  (type === "Semua" ? "▰ " : "▱ ") + type + "</button>";
+              })
+              .join("") +
+            '</div><div class="layout-toggle"><button class="' + (roomLayout === "grid" ? "on" : "") +
+            '" aria-label="Tampilan grid" data-a="layout" data-layout="grid">▦</button><button class="' +
+            (roomLayout === "list" ? "on" : "") + '" aria-label="Tampilan daftar" data-a="layout" data-layout="list">☷</button></div></div><div class="grid ' +
+            (roomLayout === "list" ? "list-layout" : "") + '">' +
+            S.rooms
+              .filter(function (r) {
+                return (roomFilter === "Semua" || r.t === roomFilter) &&
+                  has(r.id + " " + r.t + " " + ST[r.s] + " " + (r.st ? r.st.name : ""));
+              })
+              .map(function (r) {
+                var photo = roomPhotos[S.rooms.indexOf(r) % roomPhotos.length];
+                return (
+                  '<button class="rm ' +
+                  r.s +
+                  '" data-a="room" data-id="' +
+                  r.id +
+                  '"><span class="room-photo" style="background-image:url(https://images.unsplash.com/' +
+                  photo +
+                  '?auto=format&fit=crop&w=700&q=80)"><b class="room-no">' +
+                  r.id +
+                  '</b><em class="room-status">' +
+                  ST[r.s] +
+                  '</em></span><span class="room-info"><span class="room-kind">▰ &nbsp;' +
+                  r.t +
+                  '</span><span class="room-bottom"><span class="room-price">' +
+                  (r.s === "busy" ? esc(r.st.name) : R(r.p) + '<small>/malam</small>') +
+                  '</span><span class="book-label">' +
+                  (r.s === "free" ? "▦ &nbsp;Pesan" : r.s === "busy" ? "Lihat" : "Siap") +
+                  "</span></span></span></button>"
+                );
+              })
+              .join("") +
+            "</div>"
+          );
+        }
+        function vStay() {
+          var b = S.rooms.filter(function (r) {
+            return r.s === "busy" && has(r.id + " " + r.st.name + " " + (r.st.tel || ""));
+          });
+          if (!b.length)
+            return (
+              '<p class="empty">' +
+              (Q()
+                ? "Tidak ada tamu yang cocok."
+                : "Belum ada tamu menginap. Pilih kamar kosong di tab Kamar untuk check-in.") +
+              "</p>"
+            );
+          return (
+            '<div class="list">' +
+            b
+              .map(function (r) {
+                return (
+                  '<div class="row"><div><b>' +
+                  esc(r.st.name) +
+                  "</b> · Kamar " +
+                  r.id +
+                  "<small>Masuk " +
+                  dt(r.st.in) +
+                  " · " +
+                  r.st.n +
+                  " malam · " +
+                  r.st.g +
+                  " tamu" +
+                  (r.st.tel ? " · " + esc(r.st.tel) : "") +
+                  '</small></div><div class="r">' +
+                  (stLines(r).length
+                    ? "<b>" + R(calc(stLines(r)).total) + "</b><small>belum dibayar</small>"
+                    : '<b style="color:var(--g)">Lunas</b><small>' +
+                      (r.st.paidNo || "") +
+                      "</small>") +
+                  '</div><div class="bt"><button class="gh" data-a="svc" data-id="' +
+                  r.id +
+                  '">Layanan</button><button class="btn" data-a="out" data-id="' +
+                  r.id +
+                  '">Check-out</button></div></div>'
+                );
+              })
+              .join("") +
+            "</div>"
+          );
+        }
+        function cartLines() {
+          return Object.keys(cart).map(function (k) {
+            return { k: k, n: ITEMS[k][0], q: cart[k], p: ITEMS[k][1] };
+          });
+        }
+        function vQuick() {
+          var ls = cartLines(),
+            c = calc(ls);
+          return (
+            '<div class="two"><div class="items">' +
+            ITEMS.map(function (x, i) {
+              return has(x[0])
+                ? '<button class="it" data-a="add" data-i="' +
+                    i +
+                    '"><b>' +
+                    x[0] +
+                    "</b><small>" +
+                    R(x[1]) +
+                    "</small></button>"
+                : "";
+            }).join("") +
+            '</div><div class="cart"><h3>Pesanan</h3>' +
+            (ls.length
+              ? ls
+                  .map(function (l) {
+                    return (
+                      '<div class="cl"><span>' +
+                      l.n +
+                      '</span><span class="q"><button data-a="dec" data-i="' +
+                      l.k +
+                      '">−</button>' +
+                      l.q +
+                      '<button data-a="add" data-i="' +
+                      l.k +
+                      '">+</button></span><b>' +
+                      R(l.q * l.p) +
+                      "</b></div>"
+                    );
+                  })
+                  .join("")
+              : '<p class="empty">Pilih item di kiri.</p>') +
+            '<div class="tt"><span>Subtotal</span><b>' +
+            R(c.sub) +
+            '</b></div><button class="btn w" data-a="payq"' +
+            (ls.length ? "" : " disabled") +
+            ">Bayar " +
+            R(c.total) +
+            "</button></div></div>"
+          );
+        }
+        function vHist() {
+          var d = new Date().toDateString(),
+            td = S.tx.filter(function (t) {
+              return new Date(t.at).toDateString() === d;
+            }),
+            m = {},
+            tot = 0;
+          td.forEach(function (t) {
+            m[t.m] = (m[t.m] || 0) + t.due;
+            tot += t.due;
+          });
+          return (
+            '<div class="sum"><span>Diterima hari ini<b>' +
+            R(tot) +
+            "</b></span><span>Transaksi<b>" +
+            td.length +
+            "</b></span>" +
+            Object.keys(m)
+              .map(function (k) {
+                return "<span>" + k + "<b>" + R(m[k]) + "</b></span>";
+              })
+              .join("") +
+            "</div>" +
+            (S.tx.length
+              ? '<div class="list">' +
+                S.tx
+                  .slice()
+                  .reverse()
+                  .filter(function (t) {
+                    return has(
+                      t.no + " " + t.guest + " " + t.room + " " + t.m + " " + (t.ref || ""),
+                    );
+                  })
+                  .map(function (t) {
+                    return (
+                      '<button class="row" data-a="rcp" data-id="' +
+                      t.no +
+                      '"><div><b>' +
+                      t.no +
+                      "</b><small>" +
+                      dt(t.at) +
+                      " · " +
+                      (t.guest ? esc(t.guest) + " · " : "") +
+                      t.m +
+                      '</small></div><div class="r"><b>' +
+                      R(t.due) +
+                      "</b></div></button>"
+                    );
+                  })
+                  .join("") +
+                "</div>"
+              : '<p class="empty">Belum ada transaksi.</p>') +
+            '<p style="margin-top:22px"><button class="gh" data-a="rs">' +
+            (sure ? "Klik lagi untuk menghapus semua data" : "Reset semua data") +
+            "</button></p>"
+          );
+        }
+        function vSet() {
+          var c = cfg();
+          return (
+            '<div class="two"><div><h3>Rekening Bank</h3><div class="list">' +
+            c.banks
+              .map(function (k, i) {
+                return (
+                  '<div class="row"><div><b>' +
+                  esc(k.b) +
+                  "</b> " +
+                  esc(k.no) +
+                  "<small>a.n. " +
+                  esc(k.an) +
+                  '</small></div><button class="x" data-a="bdel" data-i="' +
+                  i +
+                  '">hapus</button></div>'
+                );
+              })
+              .join("") +
+            '<div class="row"><div style="flex:1;min-width:200px"><div class="two2"><label>Bank<input id="s-b"></label><label>No. rekening<input id="s-n" inputmode="numeric"></label></div><label>Atas nama<input id="s-a"></label></div><button class="gh" data-a="badd">Tambah</button></div></div><p class="mu" style="font-size:12px">Rekening contoh di atas perlu Anda ganti dengan rekening hotel.</p></div>' +
+            '<div class="cart"><h3>QRIS</h3>' +
+            (c.qris
+              ? '<img class="qr" src="' + c.qris + '" alt="QRIS">'
+              : '<p class="empty">Belum ada gambar QRIS.</p>') +
+            '<label>Unggah gambar QRIS toko<input id="s-q" type="file" accept="image/*"></label>' +
+            (c.qris ? '<p><button class="x" data-a="qdel">hapus QRIS</button></p>' : "") +
+            '<p class="mu" style="font-size:12px">Pakai gambar QRIS dari bank atau penyedia pembayaran Anda. Disimpan di perangkat ini.</p></div></div>'
+          );
+        }
+        function render() {
+          document.querySelectorAll("#tabs button").forEach(function (b) {
+            b.classList.toggle("on", b.dataset.t === tab);
+          });
+          var d = new Date().toDateString(),
+            s = 0;
+          S.tx.forEach(function (t) {
+            if (new Date(t.at).toDateString() === d) s += t.due;
+          });
+          $("#rev").textContent = "Hari ini " + R(s);
+          var PH = {
+            kamar: "Cari kamar, tipe, status, atau nama tamu",
+            stay: "Cari nama tamu, kamar, atau telepon",
+            cepat: "Cari menu atau layanan",
+            riwayat: "Cari no. invoice, tamu, kamar, atau metode",
+          };
+          $("#sb").style.display = tab === "kamar" ? "" : "none";
+          $("#perks").style.display = tab === "kamar" ? "" : "none";
+          $("#q").placeholder = PH[tab] || "";
+          var mn = $("#main");
+          mn.innerHTML = { kamar: vRooms, stay: vStay, cepat: vQuick, riwayat: vHist, set: vSet }[
+            tab
+          ]();
+          if (Q() && !mn.querySelector(".rm,.it,.row,.empty"))
+            mn.insertAdjacentHTML(
+              "beforeend",
+              '<p class="empty">Tidak ada hasil untuk “' + esc($("#q").value) + "”.</p>",
+            );
+        }
+        function open(h) {
+          $("#md").innerHTML = '<div class="box">' + h + "</div>";
+          $("#ov").hidden = false;
+        }
+        function close() {
+          $("#ov").hidden = true;
+        }
+        function mCheckin(r) {
+          open(
+            "<h3>Check-in Kamar " +
+              r.id +
+              " · " +
+              r.t +
+              '</h3><p class="mu">' +
+              R(r.p) +
+              ' per malam. Pembayaran dilakukan sekarang.</p><label>Nama tamu<input id="f-n" autocomplete="off"></label><label>Telepon<input id="f-t" inputmode="tel"></label><div class="two2"><label>Malam<input id="f-m" type="number" min="1" value="1"></label><label>Tamu<input id="f-g" type="number" min="1" value="2"></label></div><p class="er" id="er"></p><div class="bt"><button class="gh" data-a="x">Batal</button><button class="btn" data-a="ci" data-id="' +
+              r.id +
+              '">Lanjut ke Pembayaran</button></div>',
+          );
+        }
+        function mSvc(r) {
+          var ch = r.st.ch;
+          open(
+            "<h3>Layanan · Kamar " +
+              r.id +
+              '</h3><div class="items">' +
+              ITEMS.map(function (x, i) {
+                return (
+                  '<button class="it" data-a="sadd" data-id="' +
+                  r.id +
+                  '" data-i="' +
+                  i +
+                  '"><b>' +
+                  x[0] +
+                  "</b><small>" +
+                  R(x[1]) +
+                  "</small></button>"
+                );
+              }).join("") +
+              '</div><div class="bl" style="margin-top:14px">' +
+              (ch.length
+                ? ch
+                    .map(function (l, j) {
+                      return (
+                        "<div><span>" +
+                        esc(l.n) +
+                        " × " +
+                        l.q +
+                        ' <button class="x" data-a="srm" data-id="' +
+                        r.id +
+                        '" data-i="' +
+                        j +
+                        '">hapus</button></span><span>' +
+                        R(l.q * l.p) +
+                        "</span></div>"
+                      );
+                    })
+                    .join("")
+                : '<p class="mu">Belum ada layanan tambahan.</p>') +
+              '</div><div class="bt"><button class="btn" data-a="x">Selesai</button></div>',
+          );
+        }
+        var METHODS = ["Tunai", "QRIS", "Bank", "Kartu"];
+        function mPay(ctx) {
+          P = ctx;
+          P.m = "Tunai";
+          P.cb = "Visa";
+          P.bk = 0;
+          drawPay();
+        }
+        function payBody(due) {
+          var c = cfg(),
+            m = P.m;
+          if (m === "Tunai")
+            return (
+              '<label>Uang diterima (Rp)<input id="f-r" type="number" min="0" placeholder="' +
+              due +
+              '"></label><div class="qk"><button data-a="q" data-v="' +
+              due +
+              '">Uang pas</button>' +
+              [50000, 100000, 200000, 500000]
+                .map(function (v) {
+                  return '<button data-a="q" data-v="' + v + '">' + R(v) + "</button>";
+                })
+                .join("") +
+              '</div><div id="kb"></div>'
+            );
+          if (m === "QRIS")
+            return (
+              (c.qris
+                ? '<img class="qr" src="' + c.qris + '" alt="QRIS">'
+                : '<p class="er">Gambar QRIS belum diunggah. Buka tab Pengaturan.</p>') +
+              '<p class="mu" style="font-size:12px;text-align:center">Minta tamu scan dan bayar ' +
+              R(due) +
+              '. Konfirmasi setelah notifikasi masuk.</p><label>ID transaksi (opsional)<input id="f-f" autocomplete="off"></label>'
+            );
+          if (m === "Bank") {
+            if (!c.banks.length)
+              return '<p class="er">Belum ada rekening. Tambah di tab Pengaturan.</p>';
+            P.bk = Math.min(P.bk || 0, c.banks.length - 1);
+            var k = c.banks[P.bk];
+            return (
+              '<div class="qk" style="margin-top:12px">' +
+              c.banks
+                .map(function (x, i) {
+                  return (
+                    '<button class="' +
+                    (i === P.bk ? "on" : "") +
+                    '" data-a="bk" data-i="' +
+                    i +
+                    '">' +
+                    esc(x.b) +
+                    "</button>"
+                  );
+                })
+                .join("") +
+              '</div><div class="acct"><small>Transfer ' +
+              R(due) +
+              " ke</small><b>" +
+              esc(k.no) +
+              "</b><span>" +
+              esc(k.b) +
+              " a.n. " +
+              esc(k.an) +
+              '</span><button class="gh" data-a="cpn" data-i="' +
+              P.bk +
+              '">Salin nomor</button></div><label>Nama pengirim (opsional)<input id="f-f" autocomplete="off"></label>'
+            );
+          }
+          return (
+            '<div class="qk" style="margin-top:12px">' +
+            ["Visa", "Mastercard", "Debit GPN", "JCB"]
+              .map(function (x) {
+                return (
+                  '<button class="' +
+                  (P.cb === x ? "on" : "") +
+                  '" data-a="cb" data-v="' +
+                  x +
+                  '">' +
+                  x +
+                  "</button>"
+                );
+              })
+              .join("") +
+            '</div><div class="two2"><label>4 digit terakhir<input id="f-4" inputmode="numeric" maxlength="4"></label><label>Kode approval<input id="f-f" autocomplete="off"></label></div><p class="mu" style="font-size:12px">Proses kartu lewat mesin EDC. Nomor kartu lengkap tidak disimpan di sini.</p>'
+          );
+        }
+        function drawPay() {
+          var c = calc(P.lines),
+            due = Math.max(0, c.total - P.dep);
+          P.c = c;
+          P.due = due;
+          open(
+            "<h3>" +
+              P.title +
+              '</h3><div class="bl">' +
+              P.lines
+                .map(function (l) {
+                  return (
+                    "<div><span>" +
+                    esc(l.n) +
+                    (l.q > 1 ? " × " + l.q : "") +
+                    "</span><span>" +
+                    R(l.q * l.p) +
+                    "</span></div>"
+                  );
+                })
+                .join("") +
+              "<hr><div><span>Subtotal</span><span>" +
+              R(c.sub) +
+              "</span></div><div><span>Service 10%</span><span>" +
+              R(c.sv) +
+              "</span></div><div><span>PPN 11%</span><span>" +
+              R(c.tx) +
+              "</span></div>" +
+              (P.dep ? "<div><span>Deposit</span><span>−" + R(P.dep) + "</span></div>" : "") +
+              '<div class="tot"><span>Total bayar</span><span>' +
+              R(due) +
+              '</span></div></div><div class="ms">' +
+              METHODS.map(function (m) {
+                return (
+                  '<button class="' +
+                  (P.m === m ? "on" : "") +
+                  '" data-a="pm" data-m="' +
+                  m +
+                  '">' +
+                  m +
+                  "</button>"
+                );
+              }).join("") +
+              '</div><div id="pb">' +
+              payBody(due) +
+              '</div><p class="er" id="er"></p><div class="bt"><button class="gh" data-a="x">Batal</button><button class="btn" data-a="pay">Konfirmasi Pembayaran</button></div>',
+          );
+        }
+        function keep(fn) {
+          var a = $("#f-4"),
+            b = $("#f-f"),
+            va = a && a.value,
+            vb = b && b.value;
+          fn();
+          a = $("#f-4");
+          b = $("#f-f");
+          if (a && va) a.value = va;
+          if (b && vb) b.value = vb;
+        }
+        function kb() {
+          var e = $("#f-r");
+          if (!e) return;
+          var v = +(e.value || 0),
+            k = $("#kb");
+          k.textContent = v >= P.due ? "Kembalian " + R(v - P.due) : "Kurang " + R(P.due - v);
+          k.style.color = v >= P.due ? "" : "#d6455d";
+        }
+        function doPay() {
+          var rcv = P.due,
+            ch = 0,
+            ref = "",
+            c = cfg(),
+            f = $("#f-f") ? $("#f-f").value.trim() : "";
+          if (P.m === "Tunai") {
+            rcv = +($("#f-r").value || 0);
+            if (rcv < P.due) {
+              $("#er").textContent = "Uang diterima kurang dari total.";
+              return;
+            }
+            ch = rcv - P.due;
+          } else if (P.m === "Kartu") {
+            var l4 = $("#f-4").value.trim();
+            if (!/^\d{4}$/.test(l4)) {
+              $("#er").textContent = "Isi 4 digit terakhir kartu.";
+              return;
+            }
+            ref = P.cb + " ****" + l4 + (f ? " · Appr " + f : "");
+          } else if (P.m === "Bank") {
+            var k = c.banks[P.bk];
+            if (!k) {
+              $("#er").textContent = "Belum ada rekening. Tambah di Pengaturan.";
+              return;
+            }
+            ref = k.b + " " + k.no + (f ? " · dari " + f : "");
+          } else ref = f;
+          var t = {
+            no: "INV-" + String(S.seq++).padStart(4, "0"),
+            at: Date.now(),
+            lines: P.lines,
+            c: P.c,
+            dep: P.dep,
+            due: P.due,
+            m: P.m,
+            rcv: rcv,
+            ch: ch,
+            ref: ref,
+            guest: P.guest || "",
+            room: P.room || "",
+          };
+          S.tx.push(t);
+          if (P.kind === "ci") {
+            var r0 = room(P.room);
+            r0.s = "busy";
+            r0.st = P.stay;
+            r0.st.paidNo = t.no;
+            tab = "stay";
+          } else if (P.room) {
+            var r = room(P.room);
+            r.s = "clean";
+            r.st = null;
+          }
+          if (P.kind === "q") cart = {};
+          save();
+          render();
+          mRcp(t);
+        }
+        function rtext(t) {
+          var W = 34,
+            L = [],
+            bar = new Array(W + 1).join("-"),
+            c = function (s) {
+              return new Array(Math.max(0, (W - s.length) >> 1) + 1).join(" ") + s;
+            },
+            ln = function (a, b) {
+              return a + new Array(Math.max(1, W - a.length - b.length) + 1).join(" ") + b;
+            };
+          L.push(c("huss huss huss hotel"), c("123 Beach Road, Bali"), bar, t.no + "  " + dt(t.at));
+          if (t.guest) L.push("Tamu: " + t.guest + (t.room ? " / Kamar " + t.room : ""));
+          L.push(bar);
+          t.lines.forEach(function (l) {
+            L.push(l.n);
+            L.push(ln("  " + l.q + " x " + R(l.p), R(l.q * l.p)));
+          });
+          L.push(
+            bar,
+            ln("Subtotal", R(t.c.sub)),
+            ln("Service 10%", R(t.c.sv)),
+            ln("PPN 11%", R(t.c.tx)),
+          );
+          if (t.dep) L.push(ln("Deposit", "-" + R(t.dep)));
+          L.push(ln("TOTAL", R(t.due)), ln("Bayar " + t.m, R(t.rcv)));
+          if (t.m === "Tunai") L.push(ln("Kembali", R(t.ch)));
+          if (t.ref) L.push("Ref: " + t.ref);
+          L.push(bar, c("Terima kasih"));
+          return L.join("\n");
+        }
+        var cur = "";
+        function mRcp(t) {
+          cur = rtext(t);
+          open(
+            "<h3>Struk " +
+              t.no +
+              "</h3><pre>" +
+              esc(cur) +
+              '</pre><p class="mu" id="cm" style="font-size:12px">Untuk mencetak, pakai Export → PDF di halaman artifact.</p><div class="bt"><button class="gh" data-a="cp">Salin struk</button><button class="btn" data-a="x">Tutup</button></div>',
+          );
+        }
+        document.addEventListener("change", function (e) {
+          var f = e.target.files && e.target.files[0];
+          if (e.target.id !== "s-q" || !f) return;
+          var fr = new FileReader();
+          fr.onload = function () {
+            var im = new Image();
+            im.onload = function () {
+              var s = Math.min(1, 800 / Math.max(im.width, im.height)),
+                cv = document.createElement("canvas");
+              cv.width = Math.round(im.width * s);
+              cv.height = Math.round(im.height * s);
+              cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+              cfg().qris = cv.toDataURL("image/png");
+              save();
+              render();
+            };
+            im.src = fr.result;
+          };
+          fr.readAsDataURL(f);
+        });
+        document.addEventListener("input", function (e) {
+          if (!stateReady) return;
+          if (e.target.id === "f-r") kb();
+          else if (e.target.id === "q") render();
+        });
+        document.addEventListener("click", function (e) {
+          if (!stateReady) return;
+          if (e.target.id === "ov") {
+            close();
+            return;
+          }
+          var b = e.target.closest("[data-a],[data-t]");
+          if (!b) return;
+          if (b.dataset.t) {
+            tab = b.dataset.t;
+            sure = false;
+            $("#q").value = "";
+            render();
+            return;
+          }
+          var a = b.dataset.a,
+            id = b.dataset.id,
+            r = id ? room(id) : null,
+            i = b.dataset.i;
+          if (syncBlocked && a) return;
+          if (a === "filter") {
+            roomFilter = b.dataset.filter;
+            render();
+          } else if (a === "layout") {
+            roomLayout = b.dataset.layout;
+            render();
+          } else if (a === "room") {
+            if (r.s === "free") mCheckin(r);
+            else if (r.s === "busy") {
+              tab = "stay";
+              render();
+            } else {
+              r.s = "free";
+              save();
+              render();
+            }
+          } else if (a === "x") close();
+          else if (a === "ci") {
+            var n = $("#f-n").value.trim(),
+              m = +$("#f-m").value;
+            if (!n || !(m >= 1)) {
+              $("#er").textContent = "Isi nama tamu dan jumlah malam.";
+              return;
+            }
+            var stay = {
+              name: n,
+              tel: $("#f-t").value.trim(),
+              n: m,
+              g: +$("#f-g").value || 1,
+              dep: 0,
+              in: Date.now(),
+              ch: [],
+            };
+            mPay({
+              lines: [{ n: "Kamar " + r.t + " " + r.id, q: m, p: r.p }],
+              dep: 0,
+              title: "Check-in · Kamar " + r.id + " · " + esc(n),
+              room: r.id,
+              guest: n,
+              kind: "ci",
+              stay: stay,
+            });
+          } else if (a === "svc") mSvc(r);
+          else if (a === "sadd") {
+            var x = ITEMS[i],
+              f = r.st.ch.filter(function (l) {
+                return l.n === x[0];
+              })[0];
+            if (f) f.q++;
+            else r.st.ch.push({ n: x[0], q: 1, p: x[1] });
+            save();
+            mSvc(r);
+            render();
+          } else if (a === "srm") {
+            r.st.ch.splice(+i, 1);
+            save();
+            mSvc(r);
+            render();
+          } else if (a === "out") {
+            var ul = stLines(r);
+            if (!ul.length) {
+              open(
+                "<h3>Check-out Kamar " +
+                  r.id +
+                  '</h3><p class="mu">' +
+                  esc(r.st.name) +
+                  ' sudah lunas. Tandai tamu check-out dan kamar perlu dibersihkan.</p><div class="bt"><button class="gh" data-a="x">Batal</button><button class="btn" data-a="out2" data-id="' +
+                  r.id +
+                  '">Check-out</button></div>',
+              );
+              return;
+            }
+            mPay({
+              lines: ul,
+              dep: r.st.paidNo ? 0 : r.st.dep || 0,
+              title: "Check-out · Kamar " + r.id + " · " + esc(r.st.name),
+              room: r.id,
+              guest: r.st.name,
+              kind: "co",
+            });
+          } else if (a === "out2") {
+            r.s = "clean";
+            r.st = null;
+            save();
+            close();
+            render();
+          } else if (a === "add") {
+            cart[i] = (cart[i] || 0) + 1;
+            render();
+          } else if (a === "dec") {
+            if (--cart[i] <= 0) delete cart[i];
+            render();
+          } else if (a === "payq")
+            mPay({
+              lines: cartLines().map(function (l) {
+                return { n: l.n, q: l.q, p: l.p };
+              }),
+              dep: 0,
+              title: "Penjualan langsung",
+              kind: "q",
+            });
+          else if (a === "pm") {
+            P.m = b.dataset.m;
+            drawPay();
+          } else if (a === "q") {
+            $("#f-r").value = b.dataset.v;
+            kb();
+          } else if (a === "bk") {
+            P.bk = +i;
+            keep(function () {
+              $("#pb").innerHTML = payBody(P.due);
+            });
+          } else if (a === "cb") {
+            P.cb = b.dataset.v;
+            keep(function () {
+              $("#pb").innerHTML = payBody(P.due);
+            });
+          } else if (a === "cpn") {
+            var k2 = cfg().banks[+i];
+            try {
+              navigator.clipboard.writeText(k2.no).then(
+                function () {
+                  b.textContent = "Tersalin";
+                },
+                function () {
+                  b.textContent = k2.no;
+                },
+              );
+            } catch (er) {
+              b.textContent = k2.no;
+            }
+          } else if (a === "badd") {
+            var bb = $("#s-b").value.trim(),
+              nn = $("#s-n").value.trim(),
+              aa = $("#s-a").value.trim();
+            if (!bb || !nn) return;
+            cfg().banks.push({ b: bb, no: nn, an: aa || "-" });
+            save();
+            render();
+          } else if (a === "bdel") {
+            cfg().banks.splice(+i, 1);
+            save();
+            render();
+          } else if (a === "qdel") {
+            cfg().qris = "";
+            save();
+            render();
+          } else if (a === "pay") doPay();
+          else if (a === "rcp") {
+            var t = S.tx.filter(function (x) {
+              return x.no === id;
+            })[0];
+            if (t) mRcp(t);
+          } else if (a === "cp") {
+            var ok = function () {
+                $("#cm").textContent = "Struk disalin.";
+              },
+              no = function () {
+                $("#cm").textContent = "Salin gagal. Blok teks struk lalu salin manual.";
+              };
+            try {
+              navigator.clipboard.writeText(cur).then(ok, no);
+            } catch (er) {
+              no();
+            }
+          } else if (a === "rs") {
+            if (sure) {
+              var cf = S.cfg;
+              S = init();
+              S.cfg = cf;
+              save();
+              sure = false;
+            } else sure = true;
+            render();
+          }
+        });
+        bootstrap();
+      })();
+    </script>
+  </body>
+</html>
