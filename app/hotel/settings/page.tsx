@@ -5,13 +5,7 @@ export const dynamic = "force-dynamic";
 export default async function HotelSettingsPage() {
   await requireRole(["ADMIN"]);
   return (
-    <main className="role-page">
-      <section className="role-page-heading">
-        <div>
-          <p>Admin · Konfigurasi Sistem</p>
-          <h1>Pengaturan hotel</h1>
-        </div>
-      </section>
+    <main className="role-page role-page-embedded">
       <section className="embedded-section">
         <iframe
           className="role-embedded-frame"

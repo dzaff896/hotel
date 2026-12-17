@@ -116,13 +116,6 @@ export default async function ReportsPage() {
           </div>
         </section>
       )}
-      <section className="embedded-section">
-        <iframe
-          className="role-embedded-frame"
-          src="/hotel/dashboard?tab=riwayat"
-          title="Laporan transaksi hotel"
-        />
-      </section>
     </main>
   );
 }

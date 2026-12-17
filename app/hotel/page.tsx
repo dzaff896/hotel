@@ -34,6 +34,7 @@ export default async function HotelPage({
         <main className="role-page">
           <iframe
             className="role-embedded-frame"
+            key={view}
             src={`/hotel/dashboard?tab=${view}`}
             title="Dashboard operasional hotel"
           />
@@ -41,26 +42,6 @@ export default async function HotelPage({
       );
     }
   }
-
-  const cards =
-    role === "ADMIN"
-      ? [
-          { href: "/hotel?view=accounts", icon: "◎", title: "Kelola Akun", text: "Tambah, ubah role, aktifkan, reset password, atau hapus akun staf." },
-          { href: "/hotel?view=settings", icon: "⚙", title: "Pengaturan Hotel", text: "Kelola rekening bank, QRIS, dan konfigurasi operasional." },
-          { href: "/hotel?view=reports", icon: "▥", title: "Laporan Lengkap", text: "Tinjau transaksi, pendapatan, dan riwayat pembayaran." },
-          { href: "/hotel?view=frontdesk", icon: "▰", title: "Front Desk", text: "Kelola kamar, tamu, check-in, check-out, dan layanan." },
-        ]
-      : role === "MANAGER"
-        ? [
-            { href: "/hotel?view=reports", icon: "▥", title: "Laporan Operasional", text: "Lihat ringkasan kamar, transaksi, dan pendapatan." },
-            { href: "/hotel?view=frontdesk", icon: "▰", title: "Pengawasan Front Desk", text: "Pantau tamu menginap dan operasional kamar." },
-            { href: "/hotel?view=cepat", icon: "▤", title: "Monitoring Kasir", text: "Bantu pengawasan penjualan langsung dan kasir." },
-          ]
-        : [
-            { href: "/hotel?view=frontdesk", icon: "▰", title: "Front Desk", text: "Kelola kamar tersedia, tamu menginap, dan check-out." },
-            { href: "/hotel?view=stay", icon: "♟", title: "Tamu Menginap", text: "Cari tamu, tambah layanan, dan lakukan check-out." },
-            { href: "/hotel?view=cepat", icon: "▤", title: "Kasir Cepat", text: "Catat penjualan makanan, laundry, minibar, dan layanan." },
-          ];
 
   return (
     <main className="role-home">
@@ -78,18 +59,6 @@ export default async function HotelPage({
             <li key={task}>{task}</li>
           ))}
         </ul>
-      </section>
-      <section className="role-card-grid">
-        {cards.map((card) => (
-          <a className="role-feature-card" href={card.href} key={card.title}>
-            <span aria-hidden="true">{card.icon}</span>
-            <div>
-              <h2>{card.title}</h2>
-              <p>{card.text}</p>
-            </div>
-            <b aria-hidden="true">→</b>
-          </a>
-        ))}
       </section>
     </main>
   );

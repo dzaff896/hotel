@@ -28,7 +28,7 @@
         <div class="hero-copy">
           <p>Selamat Datang di</p>
           <h1>Huss Huss Huss Hotel</h1>
-          <div class="hero-description">Tempat menginap terbaik dengan pelayanan profesional<br class="desktop-break" /> dan fasilitas lengkap untuk Anda.</div>
+          <div class="hero-description">Ruang tenang untuk beristirahat, keramahan yang terasa dekat, dan kamar yang siap menyambut perjalanan Anda.</div>
           <input id="q" type="search" autocomplete="off" aria-label="Cari kamar" />
         </div>
         <div class="hero-points" aria-label="Keunggulan hotel">
@@ -114,7 +114,8 @@
           stateRevision = null,
           stateReady = false,
           syncBlocked = false,
-          saveQueue = Promise.resolve();
+          saveQueue = Promise.resolve(),
+          landingRevealObserver = null;
         function setDbStatus(message, isError) {
           var status = $("#db-status");
           status.textContent = message;
@@ -255,20 +256,12 @@
           S.rooms.forEach(function (r) {
             c[r.s]++;
           });
-          var roomPhotos = [
-            "photo-1611892440504-42a792e24d32",
-            "photo-1566665797739-1674de7a421a",
-            "photo-1618773928121-c32242e63f39",
-            "photo-1616486338812-3dadae4b4ace",
-            "photo-1590490360182-c33d57733427",
-            "photo-1601918774946-25832a4be0d6",
-            "photo-1596394516093-501ba68a0ba6",
-            "photo-1578683010236-d716f9a3f461",
-            "photo-1595576508898-0ad5c879a061",
-            "photo-1582719508461-905c673771fd",
-            "photo-1566073771259-6a8506099945",
-            "photo-1571896349842-33c89424de2d",
-          ];
+          var roomPhotos = {
+            Standard: "room-standard.jpg",
+            Deluxe: "room-deluxe.jpg",
+            Suite: "room-suite.jpg",
+            Villa: "room-suite.jpg",
+          };
           var types = ["Semua", "Standard", "Deluxe", "Suite", "Villa"];
           return (
             '<div class="sum"><span><i aria-hidden="true">▰</i><small>Kosong</small><b>' +
@@ -294,15 +287,15 @@
                   has(r.id + " " + r.t + " " + ST[r.s] + " " + (r.st ? r.st.name : ""));
               })
               .map(function (r) {
-                var photo = roomPhotos[S.rooms.indexOf(r) % roomPhotos.length];
+                var photo = roomPhotos[r.t];
                 return (
                   '<button class="rm ' +
                   r.s +
                   '" data-a="room" data-id="' +
                   r.id +
-                  '"><span class="room-photo" style="background-image:url(https://images.unsplash.com/' +
+                  '"><span class="room-photo" style="background-image:url(/hotel-assets/' +
                   photo +
-                  '?auto=format&fit=crop&w=700&q=80)"><b class="room-no">' +
+                  ')"><b class="room-no">' +
                   r.id +
                   '</b><em class="room-status">' +
                   ST[r.s] +
@@ -427,14 +420,14 @@
             tot += t.due;
           });
           return (
-            '<div class="sum"><span>Diterima hari ini<b>' +
+            '<div class="sum"><span><small>Diterima hari ini</small><b>' +
             R(tot) +
-            "</b></span><span>Transaksi<b>" +
+            "</b></span><span><small>Transaksi</small><b>" +
             td.length +
             "</b></span>" +
             Object.keys(m)
               .map(function (k) {
-                return "<span>" + k + "<b>" + R(m[k]) + "</b></span>";
+                return "<span><small>" + k + "</small><b>" + R(m[k]) + "</b></span>";
               })
               .join("") +
             "</div>" +
@@ -502,6 +495,8 @@
           );
         }
         function render() {
+          document.body.dataset.view =
+            tab === "kamar" ? "landing" : tab === "cepat" ? "cashier" : "operations";
           document.querySelectorAll("#tabs button").forEach(function (b) {
             b.classList.toggle("on", b.dataset.t === tab);
           });
@@ -524,6 +519,22 @@
           mn.innerHTML = { kamar: vRooms, stay: vStay, cepat: vQuick, riwayat: vHist, set: vSet }[
             tab
           ]();
+          if (tab === "kamar" && "IntersectionObserver" in window) {
+            if (!landingRevealObserver) {
+              landingRevealObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    landingRevealObserver.unobserve(entry.target);
+                  }
+                });
+              }, { threshold: 0.12 });
+            }
+            mn.querySelectorAll(".sum, .grid .rm").forEach(function (element) {
+              element.classList.add("reveal-on-scroll");
+              landingRevealObserver.observe(element);
+            });
+          }
           if (Q() && !mn.querySelector(".rm,.it,.row,.empty"))
             mn.insertAdjacentHTML(
               "beforeend",

@@ -61,7 +61,7 @@ input {
   padding: 38px;
   background:
     linear-gradient(145deg, rgba(32, 86, 173, 0.88), rgba(24, 72, 152, 0.84)),
-    url("https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=85") center / cover;
+    url("/hotel-assets/hotel-hero.jpg") center / cover;
   color: #fff;
 }
 
@@ -323,12 +323,11 @@ input {
 }
 
 .hotel-shell {
-  min-height: 100vh;
   display: flex;
   height: 100vh;
   min-height: 100vh;
   flex-direction: column;
-  background: #fff;
+  background: #f7f5f2;
 }
 
 .hotel-toolbar {
@@ -429,10 +428,13 @@ input {
 .role-home,
 .role-page {
   min-height: 0;
+  width: 100%;
+  max-width: 1280px;
   flex: 1 1 auto;
   overflow: auto;
-  background: #f4f7fb;
-  padding: 20px;
+  margin: 0 auto;
+  background: #f7f5f2;
+  padding: 24px clamp(16px, 3vw, 36px);
 }
 
 .role-welcome,
@@ -504,67 +506,32 @@ input {
   font-size: 12px;
 }
 
-.role-card-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.role-feature-card {
-  display: grid;
-  grid-template-columns: 44px 1fr 18px;
-  align-items: center;
-  gap: 12px;
-  min-height: 116px;
-  border: 1px solid #dde8f3;
-  border-radius: 16px;
-  background: #fff;
-  color: inherit;
-  padding: 16px;
-  text-decoration: none;
-  box-shadow: 0 7px 20px rgba(33, 74, 119, 0.05);
-  transition: 0.15s;
-}
-
-.role-feature-card:hover {
-  transform: translateY(-2px);
-  border-color: #b8d3ef;
-  box-shadow: 0 10px 24px rgba(33, 74, 119, 0.11);
-}
-
-.role-feature-card > span {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--blue-soft);
-  color: var(--blue);
-  font-size: 20px;
-  font-weight: 800;
-}
-
-.role-feature-card h2 {
-  margin: 0 0 5px;
-  color: #20384f;
-  font-size: 15px;
-}
-
-.role-feature-card p {
-  margin: 0;
-  color: #74849a;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.role-feature-card b {
-  color: var(--blue);
-}
-
 .account-create-card,
 .account-table-card {
   margin-bottom: 16px;
   padding: 16px;
+}
+
+.account-table-card {
+  border-color: #e8e2d9;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(48, 42, 34, 0.04);
+}
+
+.role-page-embedded {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+
+.role-page-embedded .embedded-section {
+  min-height: 0;
+  height: auto;
+  flex: 1 1 auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .account-create-form {
@@ -776,13 +743,16 @@ input {
     padding: 14px 12px;
   }
 
+  .role-page-embedded {
+    padding: 0;
+  }
+
   .role-welcome h1,
   .role-page-heading h1 {
     font-size: 19px;
   }
 
-  .role-duties-card ul,
-  .role-card-grid {
+  .role-duties-card ul {
     grid-template-columns: 1fr;
   }
 
