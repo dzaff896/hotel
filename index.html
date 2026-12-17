@@ -257,10 +257,10 @@
             c[r.s]++;
           });
           var roomPhotos = {
-            Standard: "room-standard.jpg",
-            Deluxe: "room-deluxe.jpg",
-            Suite: "room-suite.jpg",
-            Villa: "room-suite.jpg",
+            Standard: { src: "room-standard.webp", width: 900, height: 675 },
+            Deluxe: { src: "room-deluxe.webp", width: 900, height: 600 },
+            Suite: { src: "room-suite.webp", width: 900, height: 675 },
+            Villa: { src: "room-suite.webp", width: 900, height: 675 },
           };
           var types = ["Semua", "Standard", "Deluxe", "Suite", "Villa"];
           return (
@@ -293,9 +293,13 @@
                   r.s +
                   '" data-a="room" data-id="' +
                   r.id +
-                  '"><span class="room-photo" style="background-image:url(/hotel-assets/' +
-                  photo +
-                  ')"><b class="room-no">' +
+                  '"><span class="room-photo"><img alt="" decoding="async" height="' +
+                  photo.height +
+                  '" loading="lazy" src="/hotel-assets/' +
+                  photo.src +
+                  '" width="' +
+                  photo.width +
+                  '"><b class="room-no">' +
                   r.id +
                   '</b><em class="room-status">' +
                   ST[r.s] +
@@ -495,6 +499,7 @@
           );
         }
         function render() {
+          if (landingRevealObserver) landingRevealObserver.disconnect();
           document.body.dataset.view =
             tab === "kamar" ? "landing" : tab === "cepat" ? "cashier" : "operations";
           document.querySelectorAll("#tabs button").forEach(function (b) {

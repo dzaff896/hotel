@@ -61,7 +61,7 @@ input {
   padding: 38px;
   background:
     linear-gradient(145deg, rgba(32, 86, 173, 0.88), rgba(24, 72, 152, 0.84)),
-    url("/hotel-assets/hotel-hero.jpg") center / cover;
+    url("/hotel-assets/hotel-hero.webp") center / cover;
   color: #fff;
 }
 
