@@ -96,6 +96,15 @@
           "toast",
           "pancake",
         ];
+        var CASHIER_MENU_PHOTOS = {
+          "fried-rice": "/hotel-assets/menu/nasi-goreng.webp",
+          "chicken-rice": "/hotel-assets/menu/nasi-ayam.webp",
+          "grilled-chicken": "/hotel-assets/menu/ayam-bakar.webp",
+          "fried-noodles": "/hotel-assets/menu/mie-goreng.webp",
+          "chicken-soup": "/hotel-assets/menu/soto-ayam.webp",
+          toast: "/hotel-assets/menu/roti-bakar.webp",
+          pancake: "/hotel-assets/menu/pancake-madu.webp",
+        };
         var ST = { free: "Kosong", busy: "Terisi", clean: "Dibersihkan" };
         function init() {
           var T = {
@@ -391,9 +400,9 @@
               return CASHIER_MENU_IDS.indexOf(x[2]) !== -1 && has(x[0])
                 ? '<button class="it" data-a="add" data-i="' +
                     i +
-                    '"><svg aria-hidden="true" class="menu-art" focusable="false" viewBox="0 0 240 120"><use href="/hotel-assets/menu-art.svg#' +
-                    x[2] +
-                    '"></use></svg><b>' +
+                    '"><img class="menu-art" src="' +
+                    CASHIER_MENU_PHOTOS[x[2]] +
+                    '" alt="" aria-hidden="true" loading="lazy" decoding="async"><b>' +
                     x[0] +
                     "</b><small>" +
                     R(x[1]) +

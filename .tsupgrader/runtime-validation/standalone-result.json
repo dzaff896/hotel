@@ -1,15 +1,85 @@
 {
   "planHash": "2f6b47e99b9ec673e836fd02ddb9097bbcdfb7039216b0ac285c1bf29bdc322f",
   "phase": "standalone",
-  "recordedAtUtc": "2026-12-18T00:39:50.9579139Z",
-  "retryCount": 0,
+  "recordedAtUtc": "2026-12-18T01:07:30.4005333Z",
+  "retryCount": 3,
   "resetBaseline": false,
   "complete": true,
   "result": {
-    "setupSucceeded": false,
-    "setupDurationMs": 5627,
-    "setupFailureOutput": "setup step 0 \u0027npm\u0027 failed (exit=-4048, timedOut=False)\r\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\nnpm error code EPERM\r\nnpm error syscall unlink\r\nnpm error path C:\\laragon\\www\\Hotel\\node_modules\\@next\\swc-win32-x64-msvc\\next-swc.win32-x64-msvc.node\r\nnpm error errno -4048\r\nnpm error [Error: EPERM: operation not permitted, unlink \u0027C:\\laragon\\www\\Hotel\\node_modules\\@next\\swc-win32-x64-msvc\\next-swc.win32-x64-msvc.node\u0027] {\r\nnpm error   errno: -4048,\r\nnpm error   code: \u0027EPERM\u0027,\r\nnpm error   syscall: \u0027unlink\u0027,\r\nnpm error   path: \u0027C:\\\\laragon\\\\www\\\\Hotel\\\\node_modules\\\\@next\\\\swc-win32-x64-msvc\\\\next-swc.win32-x64-msvc.node\u0027\r\nnpm error }\r\nnpm error\r\nnpm error The operation was rejected by your operating system.\r\nnpm error It\u0027s possible that the file was already in use (by a text editor or antivirus), or that you lack permissions to access it.\r\nnpm error\r\nnpm error If you believe this might be a permissions issue, please double-check the permissions of the file and its containing directories, or try running the command again as root/Administrator.\r\nnpm error A complete log of this run can be found in: C:\\Users\\dzafr\\AppData\\Local\\npm-cache\\_logs\\2026-12-18T00_39_45_687Z-debug-0.log\r\n",
-    "assertions": [],
+    "setupSucceeded": true,
+    "setupDurationMs": 49331,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "typescript-no-emit",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "",
+        "durationMs": 8482
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E huss-huss-huss-hotel@1.0.0 test\r\n\u003E vitest run\r\n\r\n\r\n RUN  v5.1.2 C:/laragon/www/Hotel\r\n\r\n\r\n Test Files  3 passed (3)\r\n      Tests  13 passed (13)\r\n   Start at  08:07:01\r\n   Duration  613ms (import 54%, transform 37%, tests 5%, worker 3%)\r\n\r\n",
+        "durationMs": 1936,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 13,
+          "testsPassed": 13,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "lint-pass",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E huss-huss-huss-hotel@1.0.0 lint\r\n\u003E eslint app lib scripts types auth.ts next.config.ts eslint.config.mjs\r\n\r\n",
+        "durationMs": 9015
+      },
+      {
+        "name": "production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E huss-huss-huss-hotel@1.0.0 build\r\n\u003E next build\r\n\r\n\u25B2 Next.js 16.5.1 (Turbopack)\r\n- Environments: .env.local\r\n\u2713 Running next.config.ts took 208ms\r\n\r\n  Creating an optimized production build ...\r\n\u2713 Compiled successfully in 2.1s\r\n  Running TypeScript ...\r\n  Finished TypeScript in 6.1s ...\r\n  Collecting page data using 11 workers ...\r\n  Generating static pages using 11 workers (0/4) ...\r\n  Generating static pages using 11 workers (1/4) \r\n  Generating static pages using 11 workers (2/4) \r\n  Generating static pages using 11 workers (3/4) \r\n\u2713 Generating static pages using 11 workers (4/4) in 1322ms\r\n  Finalizing page optimization ...\r\n\r\nRoute (app)\r\n\u250C \u0192 /\r\n\u251C \u25CB /_not-found\r\n\u251C \u0192 /api/auth/[...nextauth]\r\n\u251C \u0192 /api/hotel/state\r\n\u251C \u0192 /hotel\r\n\u251C \u0192 /hotel/accounts\r\n\u251C \u0192 /hotel/dashboard\r\n\u251C \u0192 /hotel/frontdesk\r\n\u251C \u0192 /hotel/reports\r\n\u251C \u0192 /hotel/settings\r\n\u251C \u0192 /hotel/style.css\r\n\u2514 \u0192 /login\r\n\r\n\r\n\u25CB  (Static)   prerendered as static content\r\n\u0192  (Dynamic)  server-rendered on demand\r\n\r\n",
+        "durationMs": 15854
+      },
+      {
+        "name": "login-page-http-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\u003Chtml lang=\u0022id\u0022\u003E\u003Chead\u003E\u003Cmeta charSet=\u0022utf-8\u0022/\u003E\u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022/\u003E\u003Clink rel=\u0022stylesheet\u0022 href=\u0022/_next/static/chunks/2_1rraz91i_hk.css\u0022 data-precedence=\u0022next\u0022/\u003E\u003Clink rel=\u0022preload\u0022 as=\u0022script\u0022 fetchPriority=\u0022low\u0022 href=\u0022/_next/static/chunks/1oyrxi90x4jw8.js\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/2d4ikjxkxe45o.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1gyf99v0xm-hn.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/3ogsj9u8c3q8o.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/2d1pc0f_qp349.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/turbopack-2lihmh2pdnr2x.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/12zzghlqdi8c5.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/24n33hs4-ue2w.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Ctitle\u003EHuss Huss Huss Hotel\u003C/title\u003E\u003Cmeta name=\u0022description\u0022 content=\u0022Sistem reservasi dan operasional Huss Huss Huss Hotel\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/0cz1d0mv5g_q7.js\u0022 noModule=\u0022\u0022\u003E\u003C/script\u003E\u003C/head\u003E\u003Cbody\u003E\u003Cdiv hidden=\u0022\u0022\u003E\u003C!--$--\u003E\u003C!--/$--\u003E\u003C/div\u003E\u003Cmain class=\u0022login-page\u0022\u003E\u003Csection aria-label=\u0022Login hotel\u0022 class=\u0022login-shell\u0022\u003E\u003Cdiv class=\u0022login-art\u0022\u003E\u003Cdiv class=\u0022login-brand\u0022\u003E\u003Cspan aria-hidden=\u0022true\u0022 class=\u0022login-brand-icon\u0022\u003E\u003Csvg fill=\u0022none\u0022 viewBox=\u00220 0 32 32\u0022\u003E\u003Cpath d=\u0022M5 23V10m0 9h22v4M5 19h8v-6a4 4 0 0 0-8 0m8 6h14a4 4 0 0 1 4 4v-5a5 5 0 0 0-5-5h-5\u0022 stroke=\u0022currentColor\u0022 stroke-linecap=\u0022round\u0022 stroke-linejoin=\u0022round\u0022 stroke-width=\u00222.4\u0022\u003E\u003C/path\u003E\u003C/svg\u003E\u003C/span\u003E\u003Cspan\u003EHuss Huss Huss Hotel\u003Csmall\u003EMenginap nyaman, pelayanan sepenuh hati\u003C/small\u003E\u003C/span\u003E\u003C/div\u003E\u003Cdiv class=\u0022login-art-copy\u0022\u003E\u003Cspan\u003EHotel Management\u003C/span\u003E\u003Ch1\u003ESelamat datang\u003Cbr/\u003E\u003Cstrong\u003Ekembali.\u003C/strong\u003E\u003C/h1\u003E\u003Cp\u003EMasuk untuk mengelola kamar, tamu, dan operasional hotel Anda.\u003C/p\u003E\u003C/div\u003E\u003C/div\u003E\u003Cdiv class=\u0022login-card\u0022\u003E\u003Cp class=\u0022eyebrow\u0022\u003EArea staf hotel\u003C/p\u003E\u003Ch2\u003EMasuk ke akun\u003C/h2\u003E\u003Cp class=\u0022subtitle\u0022\u003EGunakan email dan password akun hotel Anda.\u003C/p\u003E\u003Cdiv class=\u0022login-form-wrap\u0022\u003E\u003Cform class=\u0022login-form\u0022 action=\u0022\u0022 encType=\u0022multipart/form-data\u0022 method=\u0022POST\u0022\u003E\u003Cinput type=\u0022hidden\u0022 name=\u0022$ACTION_REF_1\u0022/\u003E\u003Cinput type=\u0022hidden\u0022 name=\u0022$ACTION_1:0\u0022 value=\u0022{\u0026quot;id\u0026quot;:\u0026quot;60557b07b5e6f70f9c20c92a0fc0fdaa5af0585c77\u0026quot;,\u0026quot;bound\u0026quot;:\u0026quot;$@1\u0026quot;}\u0022/\u003E\u003Cinput type=\u0022hidden\u0022 name=\u0022$ACTION_1:1\u0022 value=\u0022[{}]\u0022/\u003E\u003Cinput type=\u0022hidden\u0022 name=\u0022$ACTION_KEY\u0022 value=\u0022k8fdde346b2efbd8e675279654e64f553\u0022/\u003E\u003Clabel for=\u0022email\u0022\u003EEmail\u003Cinput autoComplete=\u0022username\u0022 id=\u0022email\u0022 placeholder=\u0022nama@hotel.com\u0022 required=\u0022\u0022 type=\u0022email\u0022 name=\u0022email\u0022 value=\u0022\u0022/\u003E\u003C/label\u003E\u003Clabel for=\u0022password\u0022\u003EPassword\u003Cinput autoComplete=\u0022current-password\u0022 id=\u0022password\u0022 placeholder=\u0022Masukkan password\u0022 required=\u0022\u0022 type=\u0022password\u0022 name=\u0022password\u0022 value=\u0022\u0022/\u003E\u003C/label\u003E\u003Cbutton class=\u0022login-submit\u0022 type=\u0022submit\u0022\u003EMasuk ke Dashboard\u003C/button\u003E\u003C/form\u003E\u003Cdiv class=\u0022role-account-picker\u0022 aria-label=\u0022Daftar akun role\u0022\u003E\u003Cp\u003EIsi cepat akun demo\u003C/p\u003E\u003Cdiv\u003E\u003Cbutton class=\u0022\u0022 type=\u0022button\u0022\u003E\u003Cstrong\u003EAdmin\u003C/strong\u003E\u003Cspan\u003Eadmin@hotel.com\u003C/span\u003E\u003C/button\u003E\u003Cbutton class=\u0022\u0022 type=\u0022button\u0022\u003E\u003Cstrong\u003EManager\u003C/strong\u003E\u003Cspan\u003Emanager@hotel.com\u003C/span\u003E\u003C/button\u003E\u003Cbutton class=\u0022\u0022 type=\u0022button\u0022\u003E\u003Cstrong\u003EResepsionis\u003C/strong\u003E\u003Cspan\u003Eresepsionis@hotel.com\u003C/span\u003E\u003C/button\u003E\u003C/div\u003E\u003C/div\u003E\u003C/div\u003E\u003Cp class=\u0022login-note\u0022\u003EHak akses Admin, Manager, dan Resepsionis mengikuti role yang diberikan pada akun Anda.\u003C/p\u003E\u003C/div\u003E\u003C/section\u003E\u003C/main\u003E\u003C!--$--\u003E\u003C!--/$--\u003E\u003Cscript id=\u0022_R_\u0022\u003E(globalThis[\u0022TURBOPACK\u0022] || (globalThis[\u0022TURBOPACK\u0022] = [])).push({\u0022otherChunks\u0022:[\u0022static/chunks/1oyrxi90x4jw8.js\u0022,\u0022static/chunks/2d4ikjxkxe45o.js\u0022,\u0022static/chunks/1gyf99v0xm-hn.js\u0022,\u0022static/chunks/3ogsj9u8c3q8o.js\u0022,\u0022static/chunks/2d1pc0f_qp349.js\u0022],\u0022runtimeModuleIds\u0022:[94553]});\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1oyrxi90x4jw8.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript\u003E(self.__next_f=self.__next_f||[]).push([0])\u003C/script\u003E\u003Cscript\u003Eself.__next_f.push([1,\u00221:\\\u0022$Sreact.fragment\\\u0022\\n2:\\\u0022/_next/static/chunks/12zzghlqdi8c5.js\\\u0022\\n3:I[39756,[\\\u0022$2\\\u0022],\\\u0022default\\\u0022]\\n4:I[37457,[\\\u0022$2\\\u0022],\\\u0022default\\\u0022]\\n9:I[97367,[\\\u0022$2\\\u0022],\\\u0022OutletBoundary\\\u0022]\\na:\\\u0022$Sreact.suspense\\\u0022\\nc:\\\u0022ViewportBoundary\\\u0022\\nd:I[97367,[\\\u0022$2\\\u0022],\\\u0022$c\\\u0022]\\nf:\\\u0022MetadataBoundary\\\u0022\\n10:I[97367,[\\\u0022$2\\\u0022],\\\u0022$f\\\u0022]\\n12\n\u2026[truncated]",
+        "durationMs": 3579
+      }
+    ],
     "executions": [
       {
         "source": "setup[0]",
@@ -27,10 +97,131 @@
         "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
         "packageManagerVersion": "11.17.0",
         "cleanup": {
-          "RootProcessId": 14356,
+          "RootProcessId": 17280,
           "Completed": true,
           "ProcessesObserved": 5,
-          "ProcessesTerminated": 0,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "typescript-no-emit",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npx.CMD",
+        "args": [
+          "tsc",
+          "--noEmit"
+        ],
+        "cwd": "C:\\laragon\\www\\Hotel",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": null,
+        "nodeVersion": null,
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 1628,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "test"
+        ],
+        "cwd": "C:\\laragon\\www\\Hotel",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.19.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.17.0",
+        "cleanup": {
+          "RootProcessId": 9384,
+          "Completed": true,
+          "ProcessesObserved": 11,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "lint-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "lint"
+        ],
+        "cwd": "C:\\laragon\\www\\Hotel",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.19.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.17.0",
+        "cleanup": {
+          "RootProcessId": 2556,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "production-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "C:\\laragon\\www\\Hotel",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.19.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.17.0",
+        "cleanup": {
+          "RootProcessId": 9696,
+          "Completed": true,
+          "ProcessesObserved": 19,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "login-page-http-200",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "start"
+        ],
+        "cwd": "C:\\laragon\\www\\Hotel",
+        "env": {
+          "AUTH_SECRET": "\u003Credacted\u003E"
+        },
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.19.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.17.0",
+        "cleanup": {
+          "RootProcessId": 13568,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 5,
           "Failure": null
         }
       }

@@ -24,10 +24,13 @@ export default function ScrollReveal({
     element.classList.add("is-pending");
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
-        element.classList.remove("is-pending");
-        element.classList.add("is-visible");
-        observer.unobserve(element);
+        if (entry.isIntersecting) {
+          element.classList.remove("is-pending");
+          element.classList.add("is-visible");
+        } else {
+          element.classList.remove("is-visible");
+          element.classList.add("is-pending");
+        }
       },
       { rootMargin: "0px 0px -36px 0px", threshold: 0.12 },
     );

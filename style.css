@@ -2722,34 +2722,47 @@ body[data-view="cashier"] > header {
   background: linear-gradient(100deg, #e6f1ff 0%, #fff 58%, #fff0c9 100%);
 }
 
-body[data-view="cashier"] #main .it {
-  border-color: #bbd7f2;
-  background: linear-gradient(145deg, #e6f2ff, #d6e9ff);
-}
-
-body[data-view="cashier"] #main .it:nth-child(3n + 2) {
-  border-color: #efcf83;
-  background: linear-gradient(145deg, #fff4d6, #ffe9b5);
-}
-
+body[data-view="cashier"] #main .it,
+body[data-view="cashier"] #main .it:nth-child(3n + 2),
 body[data-view="cashier"] #main .it:nth-child(3n) {
-  border-color: #a9d2b7;
-  background: linear-gradient(145deg, #e8f7ed, #d6efdf);
+  min-height: 0;
+  gap: 0;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(48, 43, 35, 0.08);
+  padding: 0;
+  transition: box-shadow 140ms ease, transform 140ms ease;
 }
 
-body[data-view="cashier"] #main .it:hover {
-  border-color: #2f80d1;
-  background: linear-gradient(145deg, #d9eaff, #c8e0ff);
+body[data-view="cashier"] .menu-art {
+  display: block;
+  width: 100%;
+  height: clamp(104px, 15vw, 150px);
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
 }
 
-body[data-view="cashier"] #main .it:nth-child(3n + 2):hover {
-  border-color: #d79b24;
-  background: linear-gradient(145deg, #ffedc1, #ffdfa0);
+body[data-view="cashier"] #main .it > b {
+  padding: 14px 16px 0;
 }
 
+body[data-view="cashier"] #main .it > small {
+  padding: 4px 16px 15px;
+}
+
+body[data-view="cashier"] #main .it:hover,
+body[data-view="cashier"] #main .it:nth-child(3n + 2):hover,
 body[data-view="cashier"] #main .it:nth-child(3n):hover {
-  border-color: #4b9b6a;
-  background: linear-gradient(145deg, #dbf2e3, #c8e9d4);
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(48, 43, 35, 0.14);
+  transform: translateY(-2px);
+}
+
+body[data-view="cashier"] #main .it:focus-visible {
+  outline: 3px solid #2f80d1;
+  outline-offset: 3px;
 }
 
 body[data-view="cashier"] .cart {
