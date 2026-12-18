@@ -1,14 +1,14 @@
 {
   "planHash": "2f6b47e99b9ec673e836fd02ddb9097bbcdfb7039216b0ac285c1bf29bdc322f",
   "phase": "standalone",
-  "recordedAtUtc": "2026-12-17T17:19:52.8865436Z",
+  "recordedAtUtc": "2026-12-18T00:39:50.9579139Z",
   "retryCount": 0,
   "resetBaseline": false,
   "complete": true,
   "result": {
     "setupSucceeded": false,
-    "setupDurationMs": 7718,
-    "setupFailureOutput": "setup step 0 \u0027npm\u0027 failed (exit=-4048, timedOut=False)\r\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\nnpm error code EPERM\r\nnpm error syscall unlink\r\nnpm error path C:\\laragon\\www\\Hotel\\node_modules\\@next\\swc-win32-x64-msvc\\next-swc.win32-x64-msvc.node\r\nnpm error errno -4048\r\nnpm error [Error: EPERM: operation not permitted, unlink \u0027C:\\laragon\\www\\Hotel\\node_modules\\@next\\swc-win32-x64-msvc\\next-swc.win32-x64-msvc.node\u0027] {\r\nnpm error   errno: -4048,\r\nnpm error   code: \u0027EPERM\u0027,\r\nnpm error   syscall: \u0027unlink\u0027,\r\nnpm error   path: \u0027C:\\\\laragon\\\\www\\\\Hotel\\\\node_modules\\\\@next\\\\swc-win32-x64-msvc\\\\next-swc.win32-x64-msvc.node\u0027\r\nnpm error }\r\nnpm error\r\nnpm error The operation was rejected by your operating system.\r\nnpm error It\u0027s possible that the file was already in use (by a text editor or antivirus), or that you lack permissions to access it.\r\nnpm error\r\nnpm error If you believe this might be a permissions issue, please double-check the permissions of the file and its containing directories, or try running the command again as root/Administrator.\r\nnpm error A complete log of this run can be found in: C:\\Users\\dzafr\\AppData\\Local\\npm-cache\\_logs\\2026-12-17T17_19_45_508Z-debug-0.log\r\n",
+    "setupDurationMs": 5627,
+    "setupFailureOutput": "setup step 0 \u0027npm\u0027 failed (exit=-4048, timedOut=False)\r\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\nnpm error code EPERM\r\nnpm error syscall unlink\r\nnpm error path C:\\laragon\\www\\Hotel\\node_modules\\@next\\swc-win32-x64-msvc\\next-swc.win32-x64-msvc.node\r\nnpm error errno -4048\r\nnpm error [Error: EPERM: operation not permitted, unlink \u0027C:\\laragon\\www\\Hotel\\node_modules\\@next\\swc-win32-x64-msvc\\next-swc.win32-x64-msvc.node\u0027] {\r\nnpm error   errno: -4048,\r\nnpm error   code: \u0027EPERM\u0027,\r\nnpm error   syscall: \u0027unlink\u0027,\r\nnpm error   path: \u0027C:\\\\laragon\\\\www\\\\Hotel\\\\node_modules\\\\@next\\\\swc-win32-x64-msvc\\\\next-swc.win32-x64-msvc.node\u0027\r\nnpm error }\r\nnpm error\r\nnpm error The operation was rejected by your operating system.\r\nnpm error It\u0027s possible that the file was already in use (by a text editor or antivirus), or that you lack permissions to access it.\r\nnpm error\r\nnpm error If you believe this might be a permissions issue, please double-check the permissions of the file and its containing directories, or try running the command again as root/Administrator.\r\nnpm error A complete log of this run can be found in: C:\\Users\\dzafr\\AppData\\Local\\npm-cache\\_logs\\2026-12-18T00_39_45_687Z-debug-0.log\r\n",
     "assertions": [],
     "executions": [
       {
@@ -27,7 +27,7 @@
         "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
         "packageManagerVersion": "11.17.0",
         "cleanup": {
-          "RootProcessId": 14608,
+          "RootProcessId": 14356,
           "Completed": true,
           "ProcessesObserved": 5,
           "ProcessesTerminated": 0,

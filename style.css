@@ -1888,6 +1888,343 @@ body[data-view="landing"] .grid .rm:nth-child(3n).is-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+body[data-view="landing"] .logo {
+  font-size: 22px;
+}
+
+body[data-view="landing"] .brand-copy small {
+  font-size: 12px;
+}
+
+body[data-view="landing"] #tabs button,
+body[data-view="cashier"] #tabs button {
+  padding: 10px 13px;
+  font-size: 14px;
+}
+
+body[data-view="landing"] #rev,
+body[data-view="cashier"] #rev {
+  padding: 9px 14px;
+  font-size: 13px;
+}
+
+body[data-view="landing"] .hero-copy > p {
+  font-size: 13px;
+}
+
+body[data-view="landing"] .hero-description {
+  font-size: 17px;
+}
+
+body[data-view="landing"] #q {
+  min-height: 58px;
+  font-size: 16px;
+}
+
+body[data-view="landing"] .hero-points {
+  border-color: rgba(245, 185, 66, 0.55);
+  background: linear-gradient(145deg, #fffaf0, #f2f8ff);
+  font-size: 13px;
+}
+
+body[data-view="landing"] .hero-points span {
+  min-height: 49px;
+}
+
+body[data-view="landing"] #perks {
+  gap: 14px;
+  border-color: rgba(47, 128, 209, 0.18);
+  background: linear-gradient(100deg, #e9f3ff 0%, #fff 55%, #fff4d8 100%);
+  color: #34566e;
+  font-size: 13px;
+}
+
+body[data-view="landing"] #perks span {
+  min-height: 36px;
+  border-radius: 5px 11px 5px 11px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 7px 10px;
+}
+
+body[data-view="landing"] #perks span > b {
+  color: #1d5e9f;
+  font-size: 13px;
+}
+
+body[data-view="landing"] .sum > span {
+  border-color: rgba(47, 128, 209, 0.19);
+  background: linear-gradient(145deg, #fff 0%, #eff7ff 100%);
+}
+
+body[data-view="landing"] .sum > span:nth-child(2) {
+  border-color: rgba(245, 185, 66, 0.37);
+  background: linear-gradient(145deg, #fff 0%, #fff5dc 100%);
+}
+
+body[data-view="landing"] .sum > span:nth-child(3) {
+  border-color: rgba(84, 155, 123, 0.28);
+  background: linear-gradient(145deg, #fff 0%, #eaf7ef 100%);
+}
+
+body[data-view="landing"] .sum > span small {
+  font-size: 12px;
+}
+
+body[data-view="landing"] .sum > span b {
+  font-size: 25px;
+}
+
+body[data-view="landing"] .room-filters button,
+body[data-view="landing"] .layout-toggle button {
+  min-height: 42px;
+  padding-inline: 13px;
+  font-size: 13px;
+}
+
+body[data-view="landing"] .room-kind {
+  color: #365873;
+  font-size: 12px;
+}
+
+body[data-view="landing"] .room-price {
+  font-size: 21px !important;
+}
+
+body[data-view="landing"] .room-price small {
+  font-size: 11px;
+}
+
+body[data-view="landing"] .book-label {
+  padding: 9px 11px;
+  font-size: 13px;
+}
+
+body[data-view="operations"] {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 96% 5%, rgba(245, 185, 66, 0.1), transparent 25%),
+    radial-gradient(ellipse at 3% 22%, rgba(47, 128, 209, 0.09), transparent 27%),
+    #f7f8fa;
+  color: #263745;
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+}
+
+body[data-view="operations"] #main {
+  min-height: calc(100vh - 100px);
+  padding: 32px 28px 68px;
+}
+
+body[data-view="operations"] .sum > span {
+  min-height: 68px;
+  border-color: #dce8f3;
+  border-radius: 7px 15px 7px 15px;
+  background: linear-gradient(140deg, #fff, #eef6ff);
+  padding: 12px 16px;
+}
+
+body[data-view="operations"] .sum > span:nth-child(2) {
+  border-color: #f0dfb8;
+  background: linear-gradient(140deg, #fff, #fff5dc);
+}
+
+body[data-view="operations"] .sum > span small {
+  color: #536b7d;
+  font-size: 13px;
+}
+
+body[data-view="operations"] .sum > span b {
+  color: #1d5e9f;
+  font-size: 21px;
+}
+
+body[data-view="operations"] .empty {
+  margin-top: 15px;
+  border: 1px dashed #c9dced;
+  border-radius: 8px 16px 8px 16px;
+  background: linear-gradient(110deg, #fff, #f3f8ff);
+  color: #526b80;
+  padding: 20px 22px;
+  font-size: 16px;
+}
+
+body[data-view="operations"] .row {
+  border-color: #dce7f0;
+  border-left: 4px solid #2f80d1;
+  border-radius: 7px 15px 7px 15px;
+  background: linear-gradient(110deg, #fff, #f6faff 80%, #fff9eb);
+  color: #273f54;
+  padding: 18px 20px;
+  font-size: 15px;
+}
+
+body[data-view="operations"] .row:nth-child(even) {
+  border-left-color: #f5b942;
+}
+
+body[data-view="operations"] .row small {
+  margin-top: 4px;
+  color: #61778a;
+  font-size: 13px;
+}
+
+body[data-view="operations"] .row .r b {
+  color: #1d5e9f;
+  font-size: 17px;
+}
+
+body[data-view="operations"] .row .btn,
+body[data-view="operations"] .row .gh,
+body[data-view="operations"] .row .x {
+  min-height: 40px;
+  padding: 8px 13px;
+  font-size: 13px;
+}
+
+body[data-view="cashier"] {
+  background:
+    radial-gradient(ellipse at 94% 7%, rgba(245, 185, 66, 0.16), transparent 25%),
+    radial-gradient(ellipse at 3% 22%, rgba(47, 128, 209, 0.11), transparent 28%),
+    #f5f7fa;
+}
+
+body[data-view="cashier"] .logo {
+  font-size: 22px;
+}
+
+body[data-view="cashier"] .brand-copy small {
+  font-size: 12px;
+}
+
+body[data-view="cashier"] #main .it {
+  position: relative;
+  overflow: hidden;
+  min-height: 112px;
+  border-color: #d7e5f2;
+  border-top: 3px solid #2f80d1;
+  border-radius: 7px 16px 7px 16px;
+  background: linear-gradient(145deg, #fff, #eff7ff);
+  padding: 18px;
+  font-size: 15px;
+}
+
+body[data-view="cashier"] .menu-art {
+  display: block;
+  width: 100%;
+  height: 82px;
+  margin: -5px 0 7px;
+  border-radius: 6px 12px 6px 12px;
+  object-fit: cover;
+}
+
+body[data-view="cashier"] #main .it:nth-child(3n + 2) {
+  border-color: #efdfbb;
+  border-top-color: #f5b942;
+  background: linear-gradient(145deg, #fff, #fff6e2);
+}
+
+body[data-view="cashier"] #main .it:nth-child(3n) {
+  border-top-color: #65a985;
+  background: linear-gradient(145deg, #fff, #edf8f1);
+}
+
+body[data-view="cashier"] #main .it small {
+  font-size: 16px;
+}
+
+body[data-view="cashier"] .cart {
+  border-color: #d7e4f0;
+  border-top-width: 4px;
+  background: linear-gradient(145deg, #fff, #f7fbff);
+  padding: 22px;
+}
+
+body[data-view="cashier"] .cart h3 {
+  font-size: 29px;
+}
+
+body[data-view="cashier"] .cl,
+body[data-view="cashier"] .cart .empty {
+  font-size: 15px;
+}
+
+body[data-view="cashier"] .cl > b {
+  font-size: 15px;
+}
+
+body[data-view="cashier"] .tt b {
+  color: #1d5e9f;
+  font-size: 21px;
+}
+
+body[data-view="cashier"] .btn,
+body[data-view="cashier"] .gh {
+  min-height: 46px;
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  body[data-view="landing"] .logo {
+    font-size: 18px;
+  }
+
+  body[data-view="landing"] .brand-copy small {
+    font-size: 10px;
+  }
+
+  body[data-view="landing"] #tabs button,
+  body[data-view="cashier"] #tabs button {
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+
+  body[data-view="landing"] .hero-description {
+    font-size: 15px;
+  }
+
+  body[data-view="landing"] .hero-points {
+    font-size: 12px;
+  }
+
+  body[data-view="landing"] #perks {
+    font-size: 12px;
+  }
+
+  body[data-view="landing"] #perks span > b {
+    font-size: 12px;
+  }
+
+  body[data-view="landing"] .room-price {
+    font-size: 18px !important;
+  }
+
+  body[data-view="landing"] .book-label {
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+
+  body[data-view="operations"] #main {
+    padding: 20px 16px 48px;
+  }
+
+  body[data-view="operations"] .sum > span {
+    min-width: 145px;
+  }
+
+  body[data-view="cashier"] #main .it {
+    min-height: 96px;
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  body[data-view="cashier"] .menu-art {
+    height: 72px;
+  }
+
+  body[data-view="cashier"] #main .it small {
+    font-size: 14px;
+  }
+}
 body[data-view="cashier"] {
   min-height: 100vh;
   background:
@@ -2268,4 +2605,154 @@ body[data-view="landing"] .er {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+body[data-view="cashier"] .logo {
+  font-size: 22px;
+}
+
+body[data-view="cashier"] .brand-copy small {
+  font-size: 12px;
+}
+
+body[data-view="cashier"] #tabs button {
+  padding: 10px 13px;
+  font-size: 14px;
+}
+
+body[data-view="cashier"] #rev {
+  padding: 9px 14px;
+  font-size: 13px;
+}
+
+body[data-view="cashier"] #main .it {
+  min-height: 112px;
+  border-color: #d7e5f2;
+  border-top: 3px solid #2f80d1;
+  border-radius: 7px 16px 7px 16px;
+  background: linear-gradient(145deg, #fff, #eff7ff);
+  padding: 18px;
+  font-size: 15px;
+}
+
+body[data-view="cashier"] #main .it:nth-child(3n + 2) {
+  border-color: #efdfbb;
+  border-top-color: #f5b942;
+  background: linear-gradient(145deg, #fff, #fff6e2);
+}
+
+body[data-view="cashier"] #main .it:nth-child(3n) {
+  border-top-color: #65a985;
+  background: linear-gradient(145deg, #fff, #edf8f1);
+}
+
+body[data-view="cashier"] #main .it small {
+  font-size: 16px;
+}
+
+body[data-view="cashier"] .cart {
+  border-color: #d7e4f0;
+  border-top-width: 4px;
+  background: linear-gradient(145deg, #fff, #f7fbff);
+  padding: 22px;
+}
+
+body[data-view="cashier"] .cart h3 {
+  font-size: 29px;
+}
+
+body[data-view="cashier"] .cl,
+body[data-view="cashier"] .cart .empty {
+  font-size: 15px;
+}
+
+body[data-view="cashier"] .cl > b {
+  font-size: 15px;
+}
+
+body[data-view="cashier"] .tt b {
+  color: #1d5e9f;
+  font-size: 21px;
+}
+
+body[data-view="cashier"] .btn,
+body[data-view="cashier"] .gh {
+  min-height: 46px;
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  body[data-view="cashier"] .logo {
+    font-size: 18px;
+  }
+
+  body[data-view="cashier"] .brand-copy small {
+    font-size: 10px;
+  }
+
+  body[data-view="cashier"] #tabs button {
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+
+  body[data-view="cashier"] #main .it {
+    min-height: 96px;
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  body[data-view="cashier"] #main .it small {
+    font-size: 14px;
+  }
+
+  body[data-view="cashier"] .cart {
+    padding: 18px;
+  }
+}
+
+body[data-view="cashier"] {
+  background:
+    radial-gradient(ellipse at 92% 10%, rgba(245, 185, 66, 0.24), transparent 30%),
+    radial-gradient(ellipse at 5% 38%, rgba(47, 128, 209, 0.18), transparent 33%),
+    #edf3fa;
+}
+
+body[data-view="cashier"] > header {
+  border-bottom-color: #cddded;
+  background: linear-gradient(100deg, #e6f1ff 0%, #fff 58%, #fff0c9 100%);
+}
+
+body[data-view="cashier"] #main .it {
+  border-color: #bbd7f2;
+  background: linear-gradient(145deg, #e6f2ff, #d6e9ff);
+}
+
+body[data-view="cashier"] #main .it:nth-child(3n + 2) {
+  border-color: #efcf83;
+  background: linear-gradient(145deg, #fff4d6, #ffe9b5);
+}
+
+body[data-view="cashier"] #main .it:nth-child(3n) {
+  border-color: #a9d2b7;
+  background: linear-gradient(145deg, #e8f7ed, #d6efdf);
+}
+
+body[data-view="cashier"] #main .it:hover {
+  border-color: #2f80d1;
+  background: linear-gradient(145deg, #d9eaff, #c8e0ff);
+}
+
+body[data-view="cashier"] #main .it:nth-child(3n + 2):hover {
+  border-color: #d79b24;
+  background: linear-gradient(145deg, #ffedc1, #ffdfa0);
+}
+
+body[data-view="cashier"] #main .it:nth-child(3n):hover {
+  border-color: #4b9b6a;
+  background: linear-gradient(145deg, #dbf2e3, #c8e9d4);
+}
+
+body[data-view="cashier"] .cart {
+  border-color: #c4d9ec;
+  background: linear-gradient(145deg, #e9f4ff 0%, #f5faff 68%, #fff4d9 100%);
 }

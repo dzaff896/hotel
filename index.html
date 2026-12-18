@@ -70,16 +70,31 @@
           });
         };
         var ITEMS = [
-          ["Sarapan", 75000],
-          ["Laundry", 50000],
-          ["Minibar", 35000],
-          ["Spa 60 menit", 250000],
-          ["Antar-jemput", 150000],
-          ["Extra bed", 100000],
-          ["Nasi goreng", 55000],
-          ["Kopi", 25000],
-          ["Jus segar", 30000],
-          ["Air mineral", 10000],
+          ["Sarapan", 75000, "breakfast"],
+          ["Laundry", 50000, "laundry"],
+          ["Minibar", 35000, "minibar"],
+          ["Spa 60 menit", 250000, "spa"],
+          ["Antar-jemput", 150000, "shuttle"],
+          ["Extra bed", 100000, "bed"],
+          ["Nasi goreng", 55000, "fried-rice"],
+          ["Kopi", 25000, "coffee"],
+          ["Jus segar", 30000, "juice"],
+          ["Air mineral", 10000, "water"],
+          ["Nasi ayam goreng", 45000, "chicken-rice"],
+          ["Ayam bakar + nasi", 55000, "grilled-chicken"],
+          ["Mie goreng hotel", 38000, "fried-noodles"],
+          ["Soto ayam", 40000, "chicken-soup"],
+          ["Roti bakar", 25000, "toast"],
+          ["Pancake madu", 35000, "pancake"],
+        ];
+        var CASHIER_MENU_IDS = [
+          "fried-rice",
+          "chicken-rice",
+          "grilled-chicken",
+          "fried-noodles",
+          "chicken-soup",
+          "toast",
+          "pancake",
         ];
         var ST = { free: "Kosong", busy: "Terisi", clean: "Dibersihkan" };
         function init() {
@@ -373,10 +388,12 @@
           return (
             '<div class="two"><div class="items">' +
             ITEMS.map(function (x, i) {
-              return has(x[0])
+              return CASHIER_MENU_IDS.indexOf(x[2]) !== -1 && has(x[0])
                 ? '<button class="it" data-a="add" data-i="' +
                     i +
-                    '"><b>' +
+                    '"><svg aria-hidden="true" class="menu-art" focusable="false" viewBox="0 0 240 120"><use href="/hotel-assets/menu-art.svg#' +
+                    x[2] +
+                    '"></use></svg><b>' +
                     x[0] +
                     "</b><small>" +
                     R(x[1]) +
@@ -514,7 +531,7 @@
           var PH = {
             kamar: "Cari kamar, tipe, status, atau nama tamu",
             stay: "Cari nama tamu, kamar, atau telepon",
-            cepat: "Cari menu atau layanan",
+            cepat: "Cari makanan",
             riwayat: "Cari no. invoice, tamu, kamar, atau metode",
           };
           $("#sb").style.display = tab === "kamar" ? "" : "none";
